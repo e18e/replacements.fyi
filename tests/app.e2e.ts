@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page } from './fixtures.ts';
 
 test.describe('Home page', () => {
 	test('loads with search form and example links', async ({ page }) => {

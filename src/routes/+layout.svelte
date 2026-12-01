@@ -1,4 +1,7 @@
 <script lang="ts">
+	import favicon from '#lib/assets/favicon.svg';
+	import Controls from '#lib/Controls.svelte';
+	import { setup_search_view_transition } from '#lib/setup-search-view-transition.js';
 	import '@fontsource/ibm-plex-mono/100.css';
 	import '@fontsource/ibm-plex-mono/200.css';
 	import '@fontsource/ibm-plex-mono/300.css';
@@ -6,12 +9,15 @@
 	import '@fontsource/ibm-plex-mono/500.css';
 	import '@fontsource/ibm-plex-mono/600.css';
 	import '@fontsource/ibm-plex-mono/700.css';
-	import favicon from '#lib/assets/favicon.svg';
-	import Controls from '#lib/Controls.svelte';
-	import { setup_search_view_transition } from '#lib/setup-search-view-transition.js';
 	import './global.css';
 
 	setup_search_view_transition();
+
+	$effect(() => {
+		// Pages are prerendered, so they're interactive-looking before hydration. This marker
+		// lets e2e tests wait until event handlers are attached (see tests/fixtures.ts).
+		document.documentElement.dataset.hydrated = '';
+	});
 
 	let { children } = $props();
 </script>

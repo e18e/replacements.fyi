@@ -1,5 +1,6 @@
 <script lang="ts">
 	/* eslint-disable svelte/no-navigation-without-resolve */
+	import { onMount } from 'svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 
 	type Props = {
@@ -25,6 +26,15 @@
 	);
 
 	let input: HTMLInputElement;
+
+	onMount(() => {
+		// The input is prerendered, so the user (or a test) can focus it and type before
+		// hydration. Those `focus`/`input` events are lost, but `bind:value` picks up the
+		// typed value during hydration: sync `open` with the current DOM state.
+		if (document.activeElement === input && filtered.length > 0) {
+			open = true;
+		}
+	});
 
 	function select(item: string) {
 		on_select_navigate_to(item);
