@@ -40,6 +40,13 @@ const packages: Record<string, Record<string, unknown>> = {
 			clsx: '^2.0.0'
 		}
 	},
+	// not in `repo_default_branches`, so looking up the repo fails
+	'unknown/repo/package.json': {
+		name: 'unknown-repo',
+		dependencies: {
+			'body-parser': '^2.2.1'
+		}
+	},
 	'expressjs/express/package.json': {
 		name: 'express',
 		dependencies: {
@@ -79,8 +86,10 @@ const repo_default_branches: Record<string, string> = {
 };
 
 matcher.add('https://api.github.com/repos/:owner/:repo', (params) => {
-	const default_branch = repo_default_branches[`${params.owner}/${params.repo}`];
-	if (default_branch) return Response.json({ default_branch });
+	// GitHub ignores the casing of the URL and always responds with the canonical name
+	const full_name = `${params.owner}/${params.repo}`.toLowerCase();
+	const default_branch = repo_default_branches[full_name];
+	if (default_branch) return Response.json({ default_branch, full_name });
 
 	return new Response('Not found', { status: 404 });
 });
@@ -90,7 +99,7 @@ matcher.add('https://raw.githubusercontent.com/:owner/:repo/:branch/*path', (par
 		return new Response('{ "dependencies": {');
 	}
 
-	const package_json = packages[`${params.owner}/${params.repo}/${params.path}`];
+	const package_json = packages[`${params.owner}/${params.repo}`.toLowerCase() + `/${params.path}`];
 	if (package_json) return new Response(JSON.stringify(package_json));
 
 	return new Response('Not found', { status: 404 });
