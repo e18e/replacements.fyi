@@ -555,14 +555,16 @@ test.describe('Package JSON scanner', () => {
 		await expect(page).toHaveTitle('replacements.fyi - performant, safer npm package alternatives');
 	});
 
-	test('keeps the default title when the repository metadata is not available', async ({
-		page
-	}) => {
-		await page.goto('/package-json?owner=unknown&repo=repo&branch=main');
+	for (const owner of ['unknown', 'unreachable']) {
+		test(`keeps the default title when the repository metadata is not available for ${owner}/repo`, async ({
+			page
+		}) => {
+			await page.goto(`/package-json?owner=${owner}&repo=repo&branch=main`);
 
-		await expect(page.getByRole('heading', { name: 'Found 1 replacements' })).toBeVisible();
-		await expect(page).toHaveTitle('Scan package.json - replacements.fyi');
-	});
+			await expect(page.getByRole('heading', { name: 'Found 1 replacements' })).toBeVisible();
+			await expect(page).toHaveTitle('Scan package.json - replacements.fyi');
+		});
+	}
 
 	for (const dots of ['..', '%2e%2e']) {
 		test(`does not scan another repository through a branch with ${dots}`, async ({ page }) => {

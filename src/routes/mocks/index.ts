@@ -47,6 +47,13 @@ const packages: Record<string, Record<string, unknown>> = {
 			'body-parser': '^2.2.1'
 		}
 	},
+	// looking up this repo throws, like a network error
+	'unreachable/repo/package.json': {
+		name: 'unreachable-repo',
+		dependencies: {
+			'body-parser': '^2.2.1'
+		}
+	},
 	'expressjs/express/package.json': {
 		name: 'express',
 		dependencies: {
@@ -88,6 +95,8 @@ const repo_default_branches: Record<string, string> = {
 matcher.add('https://api.github.com/repos/:owner/:repo', (params) => {
 	// GitHub ignores the casing of the URL and always responds with the canonical name
 	const full_name = `${params.owner}/${params.repo}`.toLowerCase();
+	if (full_name === 'unreachable/repo') throw new TypeError('fetch failed');
+
 	const default_branch = repo_default_branches[full_name];
 	if (default_branch) return Response.json({ default_branch, full_name });
 

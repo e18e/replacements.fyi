@@ -53,18 +53,23 @@ async function fetch_repo(
 	owner: string,
 	repo: string
 ): Promise<v.InferOutput<typeof github_repo_schema> | null> {
-	const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-		headers: {
-			'user-agent': 'replacements.fyi'
-		}
-	});
+	try {
+		const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+			headers: {
+				'user-agent': 'replacements.fyi'
+			}
+		});
 
-	if (!response.ok) return null;
+		if (!response.ok) return null;
 
-	const result = v.safeParse(github_repo_schema, await response.json());
-	if (!result.success) return null;
+		const result = v.safeParse(github_repo_schema, await response.json());
+		if (!result.success) return null;
 
-	return result.output;
+		return result.output;
+	} catch {
+		// a scan with a branch in the URL can still go on without the metadata
+		return null;
+	}
 }
 
 export const get_repo_package_json = query(github_info_schema, async (github_info) => {
