@@ -40,8 +40,9 @@
 	}
 
 	// the ternary is here so that we will only wait when the query parameters are actually there
+	const github_scan = $derived(github_info ? await get_repo_package_json(github_info) : null);
 	const github_result = $derived(
-		github_info ? eval_github_package_json(await get_repo_package_json(github_info)) : null
+		github_scan ? eval_github_package_json(github_scan.package_json) : null
 	);
 
 	// we prioritize github result over the result of the form submission, this is fine because:
@@ -56,6 +57,13 @@
 				? ''
 				: github_result.error
 			: scan_package_json_file.fields.package_json.issues()?.[0]?.message || ''
+	);
+
+	// pasting or dropping another package.json replaces the result but keeps the repo in the URL
+	const scanned_repo = $derived(
+		github_scan && scan_result && scan_result === github_result && !scan_error
+			? github_scan.full_name
+			: null
 	);
 
 	function package_href(package_name: string) {
@@ -181,8 +189,16 @@
 />
 
 <svelte:head>
-	<title>Scan package.json - replacements.fyi</title>
-	<meta name="description" content="Scan a package.json for replacements." />
+	{#if scanned_repo}
+		<title>{scanned_repo} results - replacements.fyi</title>
+		<meta
+			name="description"
+			content="Scan results of replaceable modules in the {scanned_repo} repository."
+		/>
+	{:else}
+		<title>Scan package.json - replacements.fyi</title>
+		<meta name="description" content="Scan a package.json for replacements." />
+	{/if}
 </svelte:head>
 
 <PackageSearch variant="url" />
