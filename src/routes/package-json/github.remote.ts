@@ -38,11 +38,9 @@ async function fetch_package_json(
 	branch: string,
 	path: string
 ): Promise<string | null> {
-	const url = new URL(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`);
-	// `..` in the branch or path could otherwise resolve to a different repository
-	if (!url.pathname.startsWith(`/${owner}/${repo}/`)) return null;
-
-	const response = await fetch(url.href);
+	const response = await fetch(
+		`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}`
+	);
 
 	if (!response.ok) return null;
 

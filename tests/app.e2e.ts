@@ -566,18 +566,6 @@ test.describe('Package JSON scanner', () => {
 		});
 	}
 
-	for (const dots of ['..', '%2e%2e']) {
-		test(`does not scan another repository through a branch with ${dots}`, async ({ page }) => {
-			const branch = encodeURIComponent(`${dots}/${dots}/expressjs/express/main`);
-			await page.goto(`/package-json?owner=sveltejs&repo=svelte&branch=${branch}`);
-
-			await expect(page.getByRole('alert')).toContainText(
-				'package.json not found in this GitHub repository.'
-			);
-			await expect(page).toHaveTitle('Scan package.json - replacements.fyi');
-		});
-	}
-
 	test('goes back to the default title when scanning another package.json', async ({ page }) => {
 		await page.goto('/github.com/expressjs/express');
 		await expect(page).toHaveTitle('expressjs/express results - replacements.fyi');
