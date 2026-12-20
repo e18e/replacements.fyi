@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import PackageSearch from '$lib/PackageSearch.svelte';
-	import ReplacementsTitle from '$lib/ReplacementsTitle.svelte';
+	import PackageSearch from '#lib/PackageSearch.svelte';
+	import ReplacementsTitle from '#lib/ReplacementsTitle.svelte';
 	import { all } from 'module-replacements';
 
 	const examples = ['is-number', 'left-pad', 'is-odd', 'object-assign'];
