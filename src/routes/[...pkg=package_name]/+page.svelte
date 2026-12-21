@@ -109,9 +109,9 @@
 						<p class="doc-link">
 							→ docs:
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-							<a href={resolveDocUrl(data.url)} target="_blank" rel="noopener"
-								>{get_url_display_name(data.url)}</a
-							>
+							<a href={resolveDocUrl(data.url)} target="_blank" rel="noopener">
+								{get_url_display_name(data.url)}
+							</a>
 						</p>
 					{/if}
 					{#if data.engines && data.engines.length > 0}
@@ -159,18 +159,18 @@
 						<p class="doc-link">
 							→ docs:
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-							<a href={resolveDocUrl(data.url)} target="_blank" rel="noopener"
-								>{get_url_display_name(data.url)}</a
-							>
+							<a href={resolveDocUrl(data.url)} target="_blank" rel="noopener">
+								{get_url_display_name(data.url)}
+							</a>
 						</p>
 					{/if}
 					{#if data.replacementModule}
 						<p class="doc-link">
 							→ npmx:
 							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-							<a href={resolve_npm_url(data.replacementModule)} target="_blank" rel="noopener"
-								>{key}</a
-							>
+							<a href={resolve_npm_url(data.replacementModule)} target="_blank" rel="noopener">
+								{key}
+							</a>
 						</p>
 					{/if}
 				{/if}

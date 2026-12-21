@@ -31,8 +31,10 @@
 			<a
 				href="https://github.com/e18e/module-replacements/issues/new?template=1-replacement.yml"
 				target="_blank"
-				rel="noopener noreferrer">let us know</a
+				rel="noopener noreferrer"
 			>
+				let us know
+			</a>
 		</p>
 	{/if}
 	<a href={resolve('/')} class="home-link">← Go back home</a>

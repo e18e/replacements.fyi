@@ -34,9 +34,9 @@
 
 {#if variant === 'url'}
 	<div class="url-header">
-		<a href={resolve('/')} class="replacements-title" aria-label="Home"
-			>replacements<span>.fyi</span></a
-		>
+		<a href={resolve('/')} class="replacements-title" aria-label="Home">
+			replacements<span>.fyi</span>
+		</a>
 		<form
 			class="search-form search-box url-bar"
 			onsubmit={(e) => {
