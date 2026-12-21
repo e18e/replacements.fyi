@@ -19,8 +19,10 @@
 
 			<p class="params">
 				<span class="paren">(</span><span class="param">module_replacements</span><span
-					class="paren">)</span
+					class="paren"
 				>
+					)
+				</span>
 			</p>
 		</header>
 
@@ -38,9 +40,9 @@
 			</ul>
 		</div>
 
-		<a href="https://e18e.dev" class="powered-by" target="_blank" rel="noopener"
-			>powered by e18e.dev</a
-		>
+		<a href="https://e18e.dev" class="powered-by" target="_blank" rel="noopener">
+			powered by e18e.dev
+		</a>
 
 		<a href={resolve('packages')} class="all-packages-link">Browse all packages →</a>
 
