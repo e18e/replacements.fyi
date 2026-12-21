@@ -75,13 +75,12 @@
 
 <style>
 	.page {
-		height: 100dvh;
+		min-height: 100dvh;
 		box-sizing: border-box;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
 		padding: 1.5rem 2rem;
-		overflow-y: auto;
 	}
 
 	.container {
@@ -167,7 +166,7 @@
 		border-radius: 6px;
 		overflow: hidden;
 		background: var(--surface);
-		height: 32px;
+		min-height: 32px;
 	}
 
 	.seg {
@@ -178,7 +177,7 @@
 		color: var(--subtle-contrast);
 		font-family: inherit;
 		font-size: 0.75rem;
-		padding: 0 0.75rem;
+		padding: 0.5rem 0.75rem;
 		cursor: pointer;
 		line-height: 1;
 		text-decoration: none;
@@ -191,9 +190,30 @@
 		border-left: 1px solid var(--border);
 	}
 
-	.seg:hover {
+	@container (max-width: 25rem) {
+		.nav-group {
+			flex-direction: column;
+		}
+
+		.seg {
+			justify-content: center;
+		}
+
+		.seg + .seg {
+			border-left: none;
+			border-top: 1px solid var(--border);
+		}
+	}
+
+	.seg:hover,
+	.seg:focus-visible {
 		color: var(--accent-contrast);
 		background: color-mix(in srgb, var(--accent) 10%, transparent);
+	}
+
+	.seg:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -2px;
 	}
 
 	.footer {
