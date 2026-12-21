@@ -529,6 +529,53 @@ test.describe('Package JSON scanner', () => {
 		await expect(page.getByRole('alert')).toContainText(
 			'package.json found in this GitHub repository was not valid JSON.'
 		);
+		await expect(page).toHaveTitle('Scan package.json - replacements.fyi');
+	});
+
+	for (const url of ['/github.com/expressjs/express', '/github.com/ExpressJS/Express/tree/main']) {
+		test(`sets the title and description from the repository metadata for ${url}`, async ({
+			page
+		}) => {
+			await page.goto(url);
+
+			await expect(page).toHaveTitle('expressjs/express results - replacements.fyi');
+			await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+				'content',
+				'Scan results of replaceable modules in the expressjs/express repository.'
+			);
+		});
+	}
+
+	test('does not keep the repository title after going home', async ({ page }) => {
+		await page.goto('/github.com/expressjs/express');
+		await expect(page).toHaveTitle('expressjs/express results - replacements.fyi');
+
+		await page.getByRole('link', { name: 'Home' }).click();
+		await expect(page).toHaveURL('/');
+		await expect(page).toHaveTitle('replacements.fyi - performant, safer npm package alternatives');
+	});
+
+	for (const owner of ['unknown', 'unreachable']) {
+		test(`keeps the default title when the repository metadata is not available for ${owner}/repo`, async ({
+			page
+		}) => {
+			await page.goto(`/package-json?owner=${owner}&repo=repo&branch=main`);
+
+			await expect(page.getByRole('heading', { name: 'Found 1 replacements' })).toBeVisible();
+			await expect(page).toHaveTitle('Scan package.json - replacements.fyi');
+		});
+	}
+
+	test('goes back to the default title when scanning another package.json', async ({ page }) => {
+		await page.goto('/github.com/expressjs/express');
+		await expect(page).toHaveTitle('expressjs/express results - replacements.fyi');
+
+		await page.getByRole('link', { name: 'Click here' }).click();
+		await expect(page).toHaveTitle('Scan package.json - replacements.fyi');
+
+		await paste_package_json(page, { dependencies: { 'is-number': '^7.0.0' } });
+		await expect(page.getByRole('link', { name: /is-number/ })).toBeVisible();
+		await expect(page).toHaveTitle('Scan package.json - replacements.fyi');
 	});
 });
 

@@ -9,7 +9,8 @@ const github_info_schema = v.object({
 });
 
 const github_repo_schema = v.object({
-	default_branch: v.string()
+	default_branch: v.string(),
+	full_name: v.string()
 });
 
 function get_package_json_paths(path: string | undefined) {
@@ -46,25 +47,35 @@ async function fetch_package_json(
 	return response.text();
 }
 
-async function fetch_default_branch(owner: string, repo: string): Promise<string | null> {
-	const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
-		headers: {
-			'user-agent': 'replacements.fyi'
-		}
-	});
+async function fetch_repo(
+	owner: string,
+	repo: string
+): Promise<v.InferOutput<typeof github_repo_schema> | null> {
+	try {
+		const response = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+			headers: {
+				'user-agent': 'replacements.fyi'
+			}
+		});
 
-	if (!response.ok) return null;
+		if (!response.ok) return null;
 
-	const result = v.safeParse(github_repo_schema, await response.json());
-	if (!result.success) return null;
+		const result = v.safeParse(github_repo_schema, await response.json());
+		if (!result.success) return null;
 
-	return result.output.default_branch;
+		return result.output;
+	} catch {
+		// a scan with a branch in the URL can still go on without the metadata
+		return null;
+	}
 }
 
 export const get_repo_package_json = query(github_info_schema, async (github_info) => {
-	const branch =
-		github_info.branch ?? (await fetch_default_branch(github_info.owner, github_info.repo));
-	if (!branch) return null;
+	// the name comes from GitHub and not from the URL, so we only ever show repositories that exist
+	const repo = await fetch_repo(github_info.owner, github_info.repo);
+	const full_name = repo?.full_name ?? null;
+	const branch = github_info.branch ?? repo?.default_branch;
+	if (!branch) return { full_name, package_json: null };
 
 	const repo_package_paths = get_package_json_paths(github_info.path);
 
@@ -77,8 +88,8 @@ export const get_repo_package_json = query(github_info_schema, async (github_inf
 			repo_package_path
 		);
 
-		if (package_json) return package_json;
+		if (package_json) return { full_name, package_json };
 	}
 
-	return null;
+	return { full_name, package_json: null };
 });
