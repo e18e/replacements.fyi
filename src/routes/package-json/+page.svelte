@@ -262,12 +262,12 @@
 							<a href={package_href(replacement.replacement.moduleName)} class="replacement-link">
 								<span class="replacement-copy">
 									<span class="package-name">{replacement.dep}</span>
-									<span class="replacement-target"
-										>{replacement.replacement.replacements.length} replacement option{replacement
+									<span class="replacement-target">
+										{replacement.replacement.replacements.length} replacement option{replacement
 											.replacement.replacements.length === 1
 											? ''
-											: 's'}</span
-									>
+											: 's'}
+									</span>
 								</span>
 								<span class="details-link">View details →</span>
 							</a>

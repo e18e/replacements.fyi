@@ -33,8 +33,10 @@
 
 			<p class="params">
 				<span class="paren">(</span><span class="param">module_replacements</span><span
-					class="paren">)</span
+					class="paren"
 				>
+					)
+				</span>
 			</p>
 		</header>
 
