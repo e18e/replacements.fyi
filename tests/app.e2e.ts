@@ -324,6 +324,44 @@ test.describe('Package JSON scanner', () => {
 		await expect(page.getByText('Paste the content of your package.json or')).toBeVisible();
 	});
 
+	test('keeps scan results when going back from a package', async ({ page }) => {
+		await open_scanner(page);
+		await paste_package_json(page, {
+			name: 'express',
+			dependencies: {
+				'body-parser': '^2.2.1',
+				debug: '^4.4.0',
+				qs: '^6.14.2'
+			}
+		});
+		await page.getByRole('link', { name: /body-parser/ }).click();
+		await expect(page).toHaveURL(/\/body-parser$/);
+
+		await page.goBack();
+		await expect(page.getByRole('heading', { name: 'Found 3 replacements' })).toBeVisible();
+		await expect(page.getByRole('link', { name: /qs/ })).toBeVisible();
+
+		await page.reload();
+		await expect(page.getByRole('heading', { name: 'Found 3 replacements' })).toBeVisible();
+	});
+
+	test('keeps a pasted scan over a GitHub scan when going back', async ({ page }) => {
+		await page.goto('/github.com/expressjs/express');
+		await expect(page.getByRole('heading', { name: 'Found 1 replacements' })).toBeVisible();
+		await paste_package_json(page, {
+			name: 'pasted',
+			dependencies: { debug: '^4.4.0', qs: '^6.14.2' }
+		});
+		await expect(page.getByRole('heading', { name: 'Found 2 replacements' })).toBeVisible();
+		await page.getByRole('link', { name: /qs/ }).click();
+		await expect(page).toHaveURL(/\/qs$/);
+
+		await page.goBack();
+		await expect(page).toHaveURL(/package-json\?owner=expressjs&repo=express$/);
+		await expect(page.getByRole('heading', { name: 'Found 2 replacements' })).toBeVisible();
+		await expect(page.getByRole('link', { name: /qs/ })).toBeVisible();
+	});
+
 	test('celebrates when pasted package.json has no replacements', async ({ page }) => {
 		await open_scanner(page);
 		await expect(page.getByLabel('Upload package.json')).toBeVisible();

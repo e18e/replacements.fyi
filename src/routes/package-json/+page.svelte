@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { browser } from '$app/env';
+	import { snapshot } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import FileInput from '#lib/FileInput.svelte';
@@ -69,6 +70,22 @@
 		file_name = '';
 		dragging_file = false;
 	}
+
+	// keeps the scan when going to a package and back, pasted and uploaded files aren't in the url
+	snapshot({
+		id: 'package-json-scan',
+		capture: () => {
+			// github scans are loaded again from the url
+			if (!scan_error && scan_result === github_result) return null;
+			return { scan_result, scan_error };
+		},
+		restore: (value) => {
+			if (value) {
+				scan_result = value.scan_result;
+				scan_error = value.scan_error;
+			}
+		}
+	});
 
 	async function handle_file_change(event: Event & { currentTarget: HTMLInputElement }) {
 		const file = event.currentTarget.files?.[0];
