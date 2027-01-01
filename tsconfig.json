@@ -4,7 +4,7 @@
 		"rewriteRelativeImportExtensions": true,
 		"sourceMap": true,
 		"strict": true,
-		"types": ["./worker-configuration.d.ts", "$app/types"]
+		"types": ["$app/types"]
 	},
-	"include": ["src"]
+	"include": ["src", "cloudflare.config.ts", ".cloudflare/types"]
 }

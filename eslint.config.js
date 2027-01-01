@@ -13,9 +13,6 @@ const svelte_config = (await loadConfig('./', { traverse: false }))?.config;
 const gitignore_path = path.resolve(import.meta.dirname, '.gitignore');
 
 export default defineConfig(
-	{
-		ignores: ['./worker-configuration.d.ts']
-	},
 	includeIgnoreFile(gitignore_path),
 	js.configs.recommended,
 	ts.configs.recommended,
